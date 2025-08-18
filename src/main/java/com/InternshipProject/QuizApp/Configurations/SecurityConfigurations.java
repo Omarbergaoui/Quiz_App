@@ -31,7 +31,7 @@ public class SecurityConfigurations {
         http.cors().and()
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req ->
-                        req.requestMatchers("/auth/authenticate").permitAll()
+                        req.requestMatchers("/auth/authenticate","/auth/me").permitAll()
                                 .requestMatchers("/auth/createUser").hasRole("ADMIN")
                                 .anyRequest()
                                 .authenticated()

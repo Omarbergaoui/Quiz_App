@@ -82,7 +82,7 @@ public class AuthenticationService {
 
     public Object getUserByAuthentication(UserEntity user) {
         if (user == null) {
-            throw new UserNotFoundException("User not found");
+            return null;
         }
         return UserDto.builder()
                 .firstName(user.getFirstname())
