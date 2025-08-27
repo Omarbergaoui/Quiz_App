@@ -15,7 +15,6 @@ import java.time.LocalDateTime;
 @Builder
 @Table(name = "app_quiz_attempt")
 public class QuizAttemptEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -30,7 +29,7 @@ public class QuizAttemptEntity {
 
     private Integer questionActuelleId;
 
-    private Integer tempsRestant;
+    private LocalDateTime tempsDebutQuestion;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
+import com.InternshipProject.QuizApp.User.Role;
 
 @Data
 @SuperBuilder
@@ -14,5 +15,5 @@ public class UserDto {
     private String lastName;
     private String username;
     private String email;
-    private com.InternshipProject.QuizApp.User.Role Role;
+    private Role Role;
 }

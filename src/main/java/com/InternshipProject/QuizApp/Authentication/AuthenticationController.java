@@ -9,11 +9,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
 public class AuthenticationController {
     private final AuthenticationService service;
+
     @PostMapping("/createUser")
     public ResponseEntity<AuthenticationResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.ok(service.CreateUser(request));
@@ -30,7 +34,29 @@ public class AuthenticationController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<AuthenticationResponse> Update(@AuthenticationPrincipal UserEntity user, RequestUpdate requestUpdate){
+    public ResponseEntity<AuthenticationResponse> Update(@AuthenticationPrincipal UserEntity user,@RequestBody RequestUpdate requestUpdate){
         return ResponseEntity.ok(service.Update(user,requestUpdate));
     }
+
+    @PutMapping("/update/password")
+    public ResponseEntity<AuthenticationResponse> UpdatePassword(@AuthenticationPrincipal UserEntity user,@RequestBody PasswordUpdate requestUpdate){
+        return ResponseEntity.ok(service.UpdatePassword(user,requestUpdate));
+    }
+
+    @GetMapping("/exists/{username}")
+    public ResponseEntity<Map<String, Boolean>> checkUsernameExists(@PathVariable String username) {
+        boolean exists = service.usernameExists(username);
+        Map<String, Boolean> response = new HashMap<>();
+        response.put("exists", exists);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/exists/email/{email}")
+    public ResponseEntity<Map<String, Boolean>> checkEmailExists(@PathVariable String email) {
+        boolean exists = service.emailExists(email);
+        Map<String, Boolean> response = new HashMap<>();
+        response.put("exists", exists);
+        return ResponseEntity.ok(response);
+    }
+
 }

@@ -41,8 +41,43 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
     }
 
+    @ExceptionHandler(QuizNotFoundException.class)
+    public ResponseEntity<String> handleQuizNotFound(QuizNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
+    @ExceptionHandler(AlreadyQuizAttemptException.class)
+    public ResponseEntity<String> handleAlreadyQuizAttempt(AlreadyQuizAttemptException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+    }
+
+    @ExceptionHandler(NoQuestionInQuizException.class)
+    public ResponseEntity<String> handleNoQuestionInQuiz(NoQuestionInQuizException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
     @ExceptionHandler(DuplicateCredentialsException.class)
     public ResponseEntity<String> handleDuplicateCredentialsException(DuplicateCredentialsException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+    }
+
+    @ExceptionHandler(UnauthorizedAccessException.class)
+    public ResponseEntity<String> handleUnauthorizedAccess(UnauthorizedAccessException e) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidQuizException.class)
+    public ResponseEntity<String> handleInvalidQuiz(InvalidQuizException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+    }
+
+    @ExceptionHandler(PasswordIncorrectException.class)
+    public ResponseEntity<String> handleInvalidPassword(PasswordIncorrectException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+    }
+
+    @ExceptionHandler(UncompletedQuizException.class)
+    public ResponseEntity<String> handleUncompletedQuiz(UncompletedQuizException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
     }
 

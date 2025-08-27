@@ -1,5 +1,6 @@
 package com.InternshipProject.QuizApp.Quiz;
 
+import com.InternshipProject.QuizApp.Dto.UpdateTitreDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

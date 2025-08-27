@@ -1,4 +1,4 @@
-package com.InternshipProject.QuizApp.Quiz;
+package com.InternshipProject.QuizApp.Dto;
 
 public record UpdateTitreDTO(
         String titre
